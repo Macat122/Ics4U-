@@ -15,6 +15,6 @@ public class Main extends Mainmenu{
                 "A smart speaker company recorded household conversations even when the device was"+
                 "not activated. Employees reviewed the recordings.",
                 "audio recordings"
-        );
+        );//
     }
 }
