@@ -8,15 +8,67 @@
  * @author 350386461
  */
 public class Mainmenu extends javax.swing.JFrame {
+    public static EthicsCase[] cases =new EthicsCase[8];
+    public Mainmenu() {
+        initComponents();
+        cases[0]=new PrivacyCase(
+                "The Always-On Microphone",
+                "A smart speaker company recorded household conversations even when the device was"+
+                "not activated. Employees reviewed the recordings.",
+                "audio recordings"
+        );
+        cases[1]=new AlgorithmsCase(
+                "The Biased Hiring Bot",
+                "A tech company's AI screening tool ranked male applicants higher than equally qualified "+
+                "female applicants.",
+                " gender bias"
+        );
+        cases[2]=new MisinformationCase(
+                "The Deepfake Politician",
+                "A deepfake video of a candidate saying things they never said spread widely online during "+
+                "an election before being identified as fake.",
+                "deepfake video"
+        );
+        cases[3]=new IntellectualPropertyCase(
+                " AI Trained on Artist Work",
+                "An AI image generator was trained on millions of artworks scraped without permission. "+
+                "Artists receive no credit or payment.",
+                "Artists receive no credit or payment."
+        );
+        cases[4]=new PrivacyCase(
+                "Controlled social media account",
+                "A social meida app read users' history and pictures in users phone and other apps without"+
+                "users knowledge and in order to more accurately recommend products or videos to users.",
+                "Interpretation of personal information"
+        );
+        cases[5]=new AlgorithmsCase(
+                "Inaccurate crime assessment system",
+                "In one local crime risk assessment system, the crime risk of Black people was set at more"+
+                "than twice that of White people.",
+                "Discrimination based on skin color and race"
+        );
+        cases[6]=new MisinformationCase(
+                "The Fake Product Reviews",
+                "An online store uses AI to generate fake positive reviews to mislead customers and"+
+                "increase its sales.",
+                "AI-generated reviews"
+        );
+        cases[7]=new IntellectualPropertyCase(
+                "The Copied Code",
+                "A software developer copies another developer's copyrighted code without permission"+
+                "and uses it in a commercial application. The original developer receives no credit or payment.",
+                "Software copyright"
+        );
+    }
+   
+    }
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Mainmenu.class.getName());
 
     /**
      * Creates new form Mainmenu
      */
-    public Mainmenu() {
-        initComponents();
-    }
+   
 
     /**
      * This method is called from within the constructor to initialize the form.
