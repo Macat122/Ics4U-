@@ -11,7 +11,7 @@ import java.awt.event.WindowEvent;
 import java.awt.event.WindowAdapter;
 
 public class q8 extends javax.swing.JFrame {
-    
+    public String v;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(q1.class.getName());
 
     /**
@@ -29,14 +29,7 @@ public class q8 extends javax.swing.JFrame {
                 jTextArea1.setText(Mainmenu.cases[7].getCaseDescription());
             }
         });
-        if (jRadioButton1.isSelected()){
-            v="Ethical";
-        }else{
-            v="Unethical";
-        }
-        Mainmenu.cases[7].verdict.setreason(jTextArea2.getText());
-        Mainmenu.cases[7].verdict.setCaseTitle(jLabel1.getText());
-        Mainmenu.cases[7].verdict.setstudentVerdict(v);
+        
 
     }
 
@@ -173,6 +166,14 @@ public class q8 extends javax.swing.JFrame {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
          new Last().setVisible(true);
         this.setVisible(false);//
+        if (jRadioButton1.isSelected()){
+            v="Ethical";
+        }else{
+            v="Unethical";
+        }
+        Mainmenu.cases[7].verdict.setreason(jTextArea2.getText());
+        Mainmenu.cases[7].verdict.setCaseTitle(jLabel1.getText());
+        Mainmenu.cases[7].verdict.setstudentVerdict(v);
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
