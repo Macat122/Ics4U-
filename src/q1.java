@@ -11,6 +11,7 @@ import java.awt.event.WindowEvent;
 import java.awt.event.WindowAdapter;
 
 public class q1 extends javax.swing.JFrame {
+    private String v;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(q1.class.getName());
 
@@ -19,7 +20,7 @@ public class q1 extends javax.swing.JFrame {
      */
     public q1() {
         initComponents();
-        String v;
+        
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowActivated(WindowEvent e) {//poening the window and run code
@@ -29,15 +30,7 @@ public class q1 extends javax.swing.JFrame {
                 jTextArea1.setText(Mainmenu.cases[0].getCaseDescription());
             }
         });
-        if (jRadioButton1.isSelected()){
-            v="Ethical";
-        }
-        else{
-            v="Unethical";
-        }
-        Mainmenu.cases[0].verdict.setreason(jTextArea2.getText());
-        Mainmenu.cases[0].verdict.setCaseTitle(jLabel1.getText());
-        Mainmenu.cases[0].verdict.setstudentVerdict(v);
+       
 
     }
 
@@ -143,9 +136,9 @@ public class q1 extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel1)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel1))
                         .addGap(46, 46, 46)
                         .addComponent(jLabel2)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -173,6 +166,15 @@ public class q1 extends javax.swing.JFrame {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
          new q2().setVisible(true);
         this.setVisible(false);
+        if (jRadioButton1.isSelected()){
+            v="Ethical";
+        }
+        else{
+            v="Unethical";
+        }
+        Mainmenu.cases[0].verdict.setreason(jTextArea2.getText());
+        Mainmenu.cases[0].verdict.setCaseTitle(jLabel1.getText());
+        Mainmenu.cases[0].verdict.setstudentVerdict(v);
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
