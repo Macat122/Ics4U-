@@ -15,7 +15,7 @@ public class Last extends javax.swing.JFrame {
      * Creates new form Last
      */
     public Last() {
-        initComponents();
+        initComponents();//
     }
 
     /**
