@@ -19,6 +19,7 @@ public class q3 extends javax.swing.JFrame {
      */
     public q3() {
         initComponents();
+        String v;
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowActivated(WindowEvent e) {//poening the window and run code
@@ -28,6 +29,14 @@ public class q3 extends javax.swing.JFrame {
                 jTextArea1.setText(Mainmenu.cases[2].getCaseDescription());
             }
         });
+        if (jRadioButton1.isSelected()){
+            v="Ethical";
+        }else{
+            v="Unethical";
+        }
+        Mainmenu.cases[2].verdict.setreason(jTextArea2.getText());
+        Mainmenu.cases[2].verdict.setCaseTitle(jLabel1.getText());
+        Mainmenu.cases[2].verdict.setstudentVerdict(v);
 
     }
 
