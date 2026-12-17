@@ -2,16 +2,31 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
+import java.io.File;
+import java.util.Scanner;
+import java.io.IOException;
 /**
  *
  * @author 350386461
  */
 public class Mainmenu extends javax.swing.JFrame {
     public static EthicsCase[] cases =new EthicsCase[8];
+    private int i=0;
     public Mainmenu() {
         initComponents();
-        cases[0]=new PrivacyCase(
+        try{
+            Scanner finp= new Scanner(new File("new.txt"));
+            while(finp.hasNext()){
+                String []info=finp.nextLine().split(",");
+                if (info[0].equals("Privacy")){
+                   cases[i]=new PrivacyCase(info[1],info[2],info[3]);
+                }
+            }
+        }
+        catch(IOException ioexception){
+            System.out.print("Wrong!");
+        }
+        /*cases[0]=new PrivacyCase(
                 "The Always-On Microphone",
                 "A smart speaker company recorded household conversations even when the device was"+
                 "not activated. Employees reviewed the recordings.",
@@ -32,9 +47,9 @@ public class Mainmenu extends javax.swing.JFrame {
         );
         cases[3]=new IntellectualPropertyCase(
                 " AI Trained on Artist Work",
-                "An AI image generator was trained on millions of artworks scraped without permission. "+
+                "An AI image generator was trained on millions of artworks scraped without permission "+
                 "Artists receive no credit or payment.",
-                "Artists receive no credit or payment."
+                "AI-generated art"
         );
         cases[4]=new PrivacyCase(
                 "Controlled social media account",
@@ -68,7 +83,7 @@ public class Mainmenu extends javax.swing.JFrame {
         cases[4].verdict = new Verdict();
         cases[5].verdict = new Verdict();
         cases[6].verdict = new Verdict();
-        cases[7].verdict = new Verdict();
+        cases[7].verdict = new Verdict();*/
         
     }
    
