@@ -1,3 +1,7 @@
+
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -8,7 +12,8 @@
  * @author 350386461
  */
 public class Last extends javax.swing.JFrame {
-    
+    private int eth=0;
+    private int uneth=0;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Last.class.getName());
 
     /**
@@ -16,6 +21,41 @@ public class Last extends javax.swing.JFrame {
      */
     public Last() {
         initComponents();//
+         addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowActivated(WindowEvent e) {//poening the window and run code
+                for (int i=0;i<8;i++){
+                    if(Mainmenu.cases[i].verdict.getstudentVerdict().equals("Ethical")){
+                        eth++;
+                    } 
+                 else{
+                        uneth++;
+                    }
+                }
+                String a=Integer.toString(eth);
+                String b=Integer.toString(uneth);
+                jLabel4.setText(a);
+                jLabel5.setText(b);
+                if(0<=uneth && uneth<=2){
+                    jTextArea1.setText("profile name: The Tech Optimist\n" +
+"profile description: You see technology as largely a force for good. You tend to trust that companies and developers have good intentions.");
+                
+                }
+                else if(uneth>2&&uneth<=4){
+                    jTextArea1.setText("profile name: The Cautious Realist\n" +
+"profile description: You see both the benefits and dangers of technology. You believe progress is good, but needs rules and accountability.");
+                }
+                else if(uneth>4&&uneth<=6){
+                    jTextArea1.setText("profile name: The Critical Thinker\n" +
+"profile description: You are skeptical of how technology is being used. You believe the tech industry needs serious reform to protect people.");
+                }
+                else if(uneth>6&&uneth<=8){
+                    jTextArea1.setText("profile name: The Ethics Watchdog\n" +
+"profile description: You believe technology is causing more harm than good right now. You think strong laws and ethical standards are urgently needed.");
+                }
+            
+            }
+        });
     }
 
     /**
@@ -30,6 +70,10 @@ public class Last extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTextArea1 = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -42,19 +86,39 @@ public class Last extends javax.swing.JFrame {
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 48)); // NOI18N
         jLabel3.setText("Unethical");
 
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        jLabel4.setText("jLabel4");
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        jLabel5.setText("jLabel5");
+
+        jTextArea1.setColumns(20);
+        jTextArea1.setLineWrap(true);
+        jTextArea1.setRows(5);
+        jScrollPane1.setViewportView(jTextArea1);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addGap(158, 158, 158)
+                .addComponent(jLabel4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel5)
+                .addGap(281, 281, 281))
+            .addGroup(layout.createSequentialGroup()
                 .addGap(376, 376, 376)
                 .addComponent(jLabel1)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(140, 140, 140)
-                .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 219, Short.MAX_VALUE)
-                .addComponent(jLabel3)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane1)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 219, Short.MAX_VALUE)
+                        .addComponent(jLabel3)))
                 .addGap(215, 215, 215))
         );
         layout.setVerticalGroup(
@@ -62,11 +126,20 @@ public class Last extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel1)
-                .addGap(134, 134, 134)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(jLabel3))
-                .addContainerGap(352, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(150, 150, 150)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel3)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(84, 84, 84)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel4)
+                            .addComponent(jLabel5))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 273, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(51, Short.MAX_VALUE))
         );
 
         pack();
@@ -101,5 +174,9 @@ public class Last extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextArea jTextArea1;
     // End of variables declaration//GEN-END:variables
 }
