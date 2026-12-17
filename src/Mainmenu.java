@@ -17,6 +17,7 @@ public class Mainmenu extends javax.swing.JFrame {
                 "not activated. Employees reviewed the recordings.",
                 "audio recordings"
         );
+        
         cases[1]=new AlgorithmsCase(
                 "The Biased Hiring Bot",
                 "A tech company's AI screening tool ranked male applicants higher than equally qualified "+
@@ -59,6 +60,16 @@ public class Mainmenu extends javax.swing.JFrame {
                 "and uses it in a commercial application. The original developer receives no credit or payment.",
                 "Software copyright"
         );
+         
+        cases[0].verdict = new Verdict();
+        cases[1].verdict = new Verdict();
+        cases[2].verdict = new Verdict();
+        cases[3].verdict = new Verdict();
+        cases[4].verdict = new Verdict();
+        cases[5].verdict = new Verdict();
+        cases[6].verdict = new Verdict();
+        cases[7].verdict = new Verdict();
+        
     }
    
     
