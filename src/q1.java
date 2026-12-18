@@ -14,18 +14,18 @@ import java.io.PrintWriter;
 import java.io.IOException;
 import java.io.FileWriter;
 
-public class q1 extends javax.swing.JFrame {
-    private String v;
+public class q1 extends javax.swing.JFrame {//Creates a class that iherits JFrame
+    private String v;//Declare a private String
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(q1.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(q1.class.getName());//Creates a logger to record program information
 
     /**
      * Creates new form q1
      */
     public q1() {
-        initComponents();
+        initComponents();//Initializes all GUI components
         
-        addWindowListener(new WindowAdapter() {
+        addWindowListener(new WindowAdapter() {//Adds a listener to detect window events
             @Override
             public void windowActivated(WindowEvent e) {//poening the window and run code
                 System.out.println("JFrame is now focused!");
@@ -178,13 +178,13 @@ public class q1 extends javax.swing.JFrame {
     }//GEN-LAST:event_jRadioButton2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        new q2().setVisible(true);
-        this.setVisible(false);
-        if (jRadioButton1.isSelected()){
-            v="Ethical";
+        new q2().setVisible(true);//open the second question window
+        this.setVisible(false);//hides the current winodw
+        if (jRadioButton1.isSelected()){//check if first radio button is selected
+            v="Ethical";// Store ethical as student's verdict
         }
-        else{
-            v="Unethical";
+        else{//runs if first one not select
+            v="Unethical";//Store unethical as the student's verdict
         }
         Mainmenu.cases[0].verdict.setreason(jTextArea2.getText());
         Mainmenu.cases[0].verdict.setCaseTitle(jLabel1.getText());
