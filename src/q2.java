@@ -11,26 +11,24 @@ import java.awt.event.WindowEvent;
 import java.awt.event.WindowAdapter;
 
 
-public class q2 extends javax.swing.JFrame {
-    public String v;
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(q1.class.getName());
+public class q2 extends javax.swing.JFrame {//Creates a class that iherits JFrame
+    public String v;//Declare a private String
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(q1.class.getName());//Creates a logger to record program information
 
     /**
      * Creates new form q1
      */
     public q2() {
-        initComponents();
-        addWindowListener(new WindowAdapter() {
+        initComponents();//Initializes all GUI components
+        addWindowListener(new WindowAdapter() {//Adds a listener to detect window events
             @Override
-            public void windowActivated(WindowEvent e) {//poening the window and run code
-                System.out.println("JFrame is now focused!");
-                jLabel3.setText(Mainmenu.cases[1].getCaseTitle());//output the title and category
-                jLabel4.setText(Mainmenu.cases[1].getCategory());
-                jTextArea1.setText(Mainmenu.cases[1].getCaseDescription());
+            public void windowActivated(WindowEvent e) {//run when window becomes active
+                System.out.println("JFrame is now focused!");//prints a message to the console
+                jLabel3.setText(Mainmenu.cases[1].getCaseTitle());//Displays the tile
+                jLabel4.setText(Mainmenu.cases[1].getCategory());// Display the category
+                jTextArea1.setText(Mainmenu.cases[1].getCaseDescription());//Display the describetion
             }
-        });
-        
-       
+        });         
     }
 
     /**
@@ -164,16 +162,16 @@ public class q2 extends javax.swing.JFrame {
     }//GEN-LAST:event_jRadioButton2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-         new q3().setVisible(true);
-        this.setVisible(false);
-        if (jRadioButton1.isSelected()){
-            v="Ethical";
-        }else{
-            v="Unethical";
+         new q3().setVisible(true);//open the second question window
+        this.setVisible(false);//hides the current winodw
+        if (jRadioButton1.isSelected()){//check if first radio button is selected
+            v="Ethical";// Store ethical as student's verdict
+        }else{//runs if first one not select
+            v="Unethical";//Store unethical as the student's verdict
         }
-        Mainmenu.cases[1].verdict.setreason(jTextArea2.getText());
-        Mainmenu.cases[1].verdict.setCaseTitle(jLabel1.getText());
-        Mainmenu.cases[1].verdict.setstudentVerdict(v);
+        Mainmenu.cases[1].verdict.setreason(jTextArea2.getText());//Saves reason entered by student
+        Mainmenu.cases[1].verdict.setCaseTitle(jLabel1.getText());//Save title
+        Mainmenu.cases[1].verdict.setstudentVerdict(v);//Save the student's selected verdict
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
