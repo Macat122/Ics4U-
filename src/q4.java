@@ -9,6 +9,8 @@
  */
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowAdapter;
+import java.io.IOException;
+import java.io.PrintWriter;
 
 public class q4 extends javax.swing.JFrame {//Creates a class that iherits JFrame
     public String v;//Declare a private String
@@ -57,7 +59,7 @@ public class q4 extends javax.swing.JFrame {//Creates a class that iherits JFram
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel1.setText("Scenario #1");
+        jLabel1.setText("Scenario #4");
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setText("Category");
@@ -68,7 +70,9 @@ public class q4 extends javax.swing.JFrame {//Creates a class that iherits JFram
 
         jTextArea1.setColumns(20);
         jTextArea1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jTextArea1.setLineWrap(true);
         jTextArea1.setRows(5);
+        jTextArea1.setWrapStyleWord(true);
         jScrollPane1.setViewportView(jTextArea1);
 
         buttonGroup1.add(jRadioButton1);
@@ -135,8 +139,7 @@ public class q4 extends javax.swing.JFrame {//Creates a class that iherits JFram
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(jLabel1)))
+                            .addComponent(jLabel1))
                         .addGap(46, 46, 46)
                         .addComponent(jLabel2)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -169,9 +172,20 @@ public class q4 extends javax.swing.JFrame {//Creates a class that iherits JFram
         }else{//runs if first one not select
             v="Unethical";//Store unethical as the student's verdict
         }
-        Mainmenu.cases[3].verdict.setreason(jTextArea2.getText());//Saves reason entered by student
-        Mainmenu.cases[3].verdict.setCaseTitle(jLabel1.getText());//Save title
-        Mainmenu.cases[3].verdict.setstudentVerdict(v);//Save the student's selected verdict
+        Mainmenu.cases[3].verdict.setreason(jTextArea2.getText());
+        Mainmenu.cases[3].verdict.setCaseTitle(jLabel1.getText());
+        Mainmenu.cases[3].verdict.setstudentVerdict(v);
+         try{
+            java.io.FileWriter writer=new java.io.FileWriter("out.txt",true);
+            PrintWriter out=new PrintWriter(writer);
+            out.print(v+",");
+            out.println(jTextArea2.getText());
+            out.close();
+            
+        }
+        catch(IOException ioexception){
+            System.out.print("Wrong!");
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**

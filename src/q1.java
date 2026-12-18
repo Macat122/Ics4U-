@@ -7,8 +7,12 @@
  *
  * @author 350386461
  */
+
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowAdapter;
+import java.io.PrintWriter;
+import java.io.IOException;
+import java.io.FileWriter;
 
 public class q1 extends javax.swing.JFrame {//Creates a class that iherits JFrame
     private String v;//Declare a private String
@@ -23,11 +27,19 @@ public class q1 extends javax.swing.JFrame {//Creates a class that iherits JFram
         
         addWindowListener(new WindowAdapter() {//Adds a listener to detect window events
             @Override
-            public void windowActivated(WindowEvent e) {//run when window becomes active
-                System.out.println("JFrame is now focused!");//prints a message to the console
-                jLabel3.setText(Mainmenu.cases[0].getCaseTitle());//Displays the tile
-                jLabel4.setText(Mainmenu.cases[0].getCategory());// Display the category
-                jTextArea1.setText(Mainmenu.cases[0].getCaseDescription());//Display the describetion
+            public void windowActivated(WindowEvent e) {//poening the window and run code
+                System.out.println("JFrame is now focused!");
+                jLabel3.setText(Mainmenu.cases[0].getCaseTitle());//output the title and category
+                jLabel4.setText(Mainmenu.cases[0].getCategory());
+                jTextArea1.setText(Mainmenu.cases[0].getCaseDescription());
+                 try{
+                    FileWriter writer=new FileWriter("out.txt",false);
+            
+            
+        }
+        catch(IOException ioexception){
+            System.out.print("Wrong!");
+        }
             }
         });
        
@@ -71,7 +83,9 @@ public class q1 extends javax.swing.JFrame {//Creates a class that iherits JFram
 
         jTextArea1.setColumns(20);
         jTextArea1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jTextArea1.setLineWrap(true);
         jTextArea1.setRows(5);
+        jTextArea1.setWrapStyleWord(true);
         jScrollPane1.setViewportView(jTextArea1);
 
         buttonGroup1.add(jRadioButton1);
@@ -172,9 +186,20 @@ public class q1 extends javax.swing.JFrame {//Creates a class that iherits JFram
         else{//runs if first one not select
             v="Unethical";//Store unethical as the student's verdict
         }
-        Mainmenu.cases[0].verdict.setreason(jTextArea2.getText());//Saves reason entered by student
-        Mainmenu.cases[0].verdict.setCaseTitle(jLabel1.getText());//Save title
-        Mainmenu.cases[0].verdict.setstudentVerdict(v);//Save the student's selected verdict
+        Mainmenu.cases[0].verdict.setreason(jTextArea2.getText());
+        Mainmenu.cases[0].verdict.setCaseTitle(jLabel1.getText());
+        Mainmenu.cases[0].verdict.setstudentVerdict(v);
+        try{
+            FileWriter writer=new FileWriter("out.txt",true);
+            PrintWriter out=new PrintWriter(writer);
+            out.print(v+",");
+            out.println(jTextArea2.getText());
+            out.close();
+            
+        }
+        catch(IOException ioexception){
+            System.out.print("Wrong!");
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**

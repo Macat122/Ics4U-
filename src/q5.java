@@ -9,6 +9,8 @@
  */
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowAdapter;
+import java.io.IOException;
+import java.io.PrintWriter;
 
 public class q5 extends javax.swing.JFrame {//Creates a class that iherits JFrame
     public String v;//Declare a private String
@@ -172,9 +174,20 @@ public class q5 extends javax.swing.JFrame {//Creates a class that iherits JFram
         }else{//runs if first one not select
             v="Unethical";//Store unethical as the student's verdict
         }
-        Mainmenu.cases[4].verdict.setreason(jTextArea2.getText());//Saves reason entered by student
-        Mainmenu.cases[4].verdict.setCaseTitle(jLabel1.getText());//Save title
-        Mainmenu.cases[4].verdict.setstudentVerdict(v);//Save the student's selected verdict
+        Mainmenu.cases[4].verdict.setreason(jTextArea2.getText());
+        Mainmenu.cases[4].verdict.setCaseTitle(jLabel1.getText());
+        Mainmenu.cases[4].verdict.setstudentVerdict(v);
+         try{
+            java.io.FileWriter writer=new java.io.FileWriter("out.txt",true);
+            PrintWriter out=new PrintWriter(writer);
+            out.print(v+",");
+            out.println(jTextArea2.getText());
+            out.close();
+            
+        }
+        catch(IOException ioexception){
+            System.out.print("Wrong!");
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
