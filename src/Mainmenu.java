@@ -11,17 +11,32 @@ import java.io.IOException;
  */
 public class Mainmenu extends javax.swing.JFrame {
     public static EthicsCase[] cases =new EthicsCase[8];
-    private int i=0;
+     
     public Mainmenu() {
         initComponents();
         try{
+            int i=0;
             Scanner finp= new Scanner(new File("new.txt"));
             while(finp.hasNext()){
+
                 String []info=finp.nextLine().split(",");
                 if (info[0].equals("Privacy")){
                    cases[i]=new PrivacyCase(info[1],info[2],info[3]);
                 }
+                else if (info[0].equals("Algorithms")){
+                   cases[i]=new PrivacyCase(info[1],info[2],info[3]);
+                }
+                else if (info[0].equals("Misinformation")){
+                   cases[i]=new PrivacyCase(info[1],info[2],info[3]);
+                }
+                else if (info[0].equals("IntellectualProperty")){
+                   cases[i]=new PrivacyCase(info[1],info[2],info[3]);
+                }
+                cases[i].verdict = new Verdict();
+                i++;
             }
+           
+            finp.close();
         }
         catch(IOException ioexception){
             System.out.print("Wrong!");
